@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1437">
+  <meta name="description" content="SI-SBPMP Sepatan Timur — Satu Pintu Data Pendidikan Kecamatan">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SI-SBPMP">
+  <title>SI-SBPMP Sepatan Timur</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="preload" href="./fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/style.css?v=ceef4077">
+  <script>try{var t=localStorage.getItem('sbpmp_tema');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="javascript:void(0)" onclick="document.getElementById('konten').focus()">Lewati ke konten utama</a>
+
+  <!-- ============ SPLASH ============ -->
+  <div id="splash" class="splash" role="status" aria-live="polite">
+    <div>
+      <div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>
+      <h2 style="color:#fff;text-align:center;font-size:20px">SI-SBPMP Sepatan Timur</h2>
+      <p>Satu Pintu Data Pendidikan Kecamatan</p>
+      <div class="spin"></div>
+    </div>
+  </div>
+
+  <!-- ============ HALAMAN MASUK ============ -->
+  <section id="vLogin" class="login" hidden>
+    <div class="login-hero">
+      <div class="brand-ic"><i class="fa-solid fa-graduation-cap"></i></div>
+      <h1>SI-SBPMP Sepatan Timur</h1>
+      <div class="tagline">Satu Pintu Data Pendidikan Kecamatan</div>
+      <div class="feat">
+        <span><i class="fa-solid fa-table-cells-large" style="background:#2563EB"></i>Data Terpadu 12 Modul</span>
+        <span><i class="fa-solid fa-shield-halved" style="background:#16A34A"></i>Verifikasi Berjenjang</span>
+        <span><i class="fa-solid fa-chart-column" style="background:#EA580C"></i>Rekap Real-time</span>
+      </div>
+      <div class="mini-pane" aria-hidden="true">
+        <div class="dots"><span><i style="background:#EF4444"></i> <i style="background:#EAB308"></i> <i style="background:#22C55E"></i></span><span id="pubJudul">Ringkasan Data Kecamatan</span></div>
+        <div class="mini-kpis">
+          <div style="background:var(--g-blue)"><small>Satuan Pendidikan</small><b id="pubSekolah">—</b></div>
+          <div style="background:var(--g-green)"><small>Terverifikasi</small><b id="pubVerif">—</b></div>
+          <div style="background:var(--g-purple)"><small>Peserta Didik</small><b id="pubSiswa">—</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="login-form">
+      <h2>Masuk</h2>
+      <p class="sub">Gunakan NPSN (Operator), NIP (Kepala Sekolah / PTK), atau username Admin</p>
+      <form id="fLogin" novalidate autocomplete="on">
+        <div class="fld" style="margin-bottom:16px">
+          <label for="lgUser">Username</label>
+          <div class="ic-input"><i class="fa-regular fa-user"></i><input id="lgUser" name="username" autocomplete="username" placeholder="Masukkan NPSN, NIP, atau username" required></div>
+        </div>
+        <div class="fld" style="margin-bottom:14px">
+          <label for="lgPass">Kata Sandi</label>
+          <div class="ic-input"><i class="fa-solid fa-lock"></i><input id="lgPass" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+            <button type="button" class="btn-icon eye" id="lgEye" aria-label="Tampilkan kata sandi"><i class="fa-regular fa-eye"></i></button></div>
+        </div>
+        <label class="chk" style="margin-bottom:20px"><input type="checkbox" id="lgIngat"> Ingat saya di perangkat ini</label>
+        <div id="lgErr" class="banner bad" role="alert" hidden style="margin-bottom:14px"></div>
+        <button class="btn btn-primary" id="lgBtn" type="submit" style="width:100%;min-height:46px;font-size:15px">Masuk</button>
+      </form>
+      <p class="center muted" style="margin-top:18px;font-size:13.5px">Lupa kata sandi? <b style="color:var(--primary)">Hubungi Admin SBPMP</b> untuk reset.</p>
+      <div class="center" style="margin-top:12px"><button type="button" class="btn btn-ghost btn-sm" id="btnPasangLogin" hidden><i class="fa-solid fa-mobile-screen"></i> Pasang aplikasi di perangkat ini</button></div>
+      <div class="login-foot">© <span id="thnFoot"></span> SBPMP Kecamatan Sepatan Timur, Kabupaten Tangerang</div>
+    </div>
+  </section>
+
+  <!-- ============ SHELL APLIKASI ============ -->
+  <div id="vApp" hidden>
+    <header class="topbar">
+      <button class="ib hamb" id="btnHamb" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+      <a class="brand" href="javascript:void(0)" onclick="go('dashboard')" aria-label="Ke Dashboard">
+        <span class="logo"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="txt"><b>SI-SBPMP Sepatan Timur</b><small>Satu Pintu Data Pendidikan Kecamatan</small></span>
+      </a>
+      <div class="tb-search" id="tbSearch">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="gSearch" type="search" placeholder="Cari pegawai, siswa, sekolah…" aria-label="Pencarian global" autocomplete="off">
+      </div>
+      <div class="tb-right">
+        <button class="ib" id="btnSearchM" aria-label="Cari" style="display:none"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <span class="chip-nav date tb-hide-m"><i class="fa-regular fa-calendar"></i><span id="tglHari"></span></span>
+        <label class="chip-nav blue"><span class="lbl-t">Tahun Data:</span><select id="selTahun" aria-label="Tahun data"></select></label>
+        <button class="ib" id="btnNotif" aria-label="Notifikasi"><i class="fa-regular fa-bell"></i><span class="badge" id="notifN" hidden>0</span></button>
+        <button class="ib tb-hide-m" id="btnTema" aria-label="Ganti tema terang/gelap"><i class="fa-regular fa-moon"></i></button>
+        <button class="ib tb-hide-m" id="btnSet" aria-label="Pengaturan"><i class="fa-solid fa-gear"></i></button>
+        <button class="ib tb-hide-m" id="btnFull" aria-label="Layar penuh"><i class="fa-solid fa-expand"></i></button>
+        <button class="user-btn" id="btnUser" aria-label="Menu akun"><span class="avatar" id="uAv">A</span><span class="ut"><b id="uNama"></b><small id="uPeran"></small></span></button>
+      </div>
+    </header>
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <nav class="menu" id="menu"></nav>
+      <div class="vwidget" id="vWidget">
+        <h4><i class="fa-solid fa-shield-halved"></i> Status Verifikasi</h4>
+        <div class="r"><span>Menunggu</span><b id="wMenunggu" style="color:#FACC15">—</b></div>
+        <div class="r"><span>Diverifikasi</span><b id="wVerif" style="color:#4ADE80">—</b></div>
+        <div class="r"><span>Dikembalikan</span><b id="wKembali" style="color:#F87171">—</b></div>
+        <div class="upd">Diperbarui: <span id="wJam">—</span></div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <main id="konten" class="main" tabindex="-1"></main>
+    <button class="fab" id="fab" aria-label="Tambah atau impor data" hidden><i class="fa-solid fa-plus"></i></button>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="drawerRoot"></div>
+  <div id="ddRoot"></div>
+  <div id="toastRoot" class="toasts" aria-live="polite"></div>
+  <div class="bulkbar" id="bulkbar" role="region" aria-label="Aksi data terpilih"></div>
+
+  <script>
+  (function () {
+    function gagal(m) {
+      var s = document.getElementById('splash');
+      if (!s || s.classList.contains('hide')) return;
+      s.innerHTML = '<div style="max-width:560px;padding:24px;text-align:center;color:#fff;font-family:system-ui,sans-serif">' +
+        '<h2 style="color:#fff;margin:0 0 10px">Aplikasi gagal dimuat</h2><p style="color:#FDE68A;margin:0 0 12px">' + String(m || '').replace(/[<>&]/g, '') + '</p>' +
+        '<p style="color:#CBD5E1;font-size:13px;margin:0">Periksa koneksi internet lalu muat ulang halaman (Ctrl+Shift+R). Bila tetap gagal, hubungi Admin SBPMP.</p></div>';
+    }
+    window.addEventListener('error', function (e) { if (e && e.message) gagal(e.message); });
+    window.addEventListener('unhandledrejection', function (e) { gagal(e.reason && e.reason.message || e.reason); });
+    setTimeout(function () { gagal('Waktu muat habis (lebih dari 25 detik). Periksa koneksi internet.'); }, 25000);
+  })();
+  </script>
+  <script src="./js/config.js?v=ceef4077"></script>
+  <script src="./js/app.js?v=ceef4077" defer></script>
+</body>
+</html>
